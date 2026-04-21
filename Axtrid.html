@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me perdonas Axtrid? ❤️</title>
+    <style>
+     
+        :root {
+            --color-principal: #ff4d6d;
+            --color-secundario: #ff8fa3;
+            --color-fondo: #ffeef2;
+            --color-info: #4dabff;
+            --fuente-amor: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--color-fondo);
+            font-family: var(--fuente-amor);
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .corazon-lluvia {
+            position: absolute;
+            top: -50px;
+            color: var(--color-principal);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+       
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(255, 77, 109, 0.3);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            border: 4px solid white;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(255, 77, 109, 0.4);
+        }
+
+        h1 {
+            color: var(--color-principal);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .gif-display {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 5px solid var(--color-fondo);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        .btn-principal {
+            background-color: var(--color-principal);
+            color: white;
+        }
+
+        .btn-principal:hover {
+            background-color: #e63958;
+            transform: scale(1.05);
+        }
+
+        .btn-info {
+            background-color: var(--color-info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #3a8ee6;
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background-color: #adb5bd;
+            color: white;
+        }
+
+        /* CLASES DE UTILIDAD */
+        .oculto {
+            display: none !important;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .anim-entrada {
+            animation: aparecer 0.5s ease-out forwards;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <div id="pantallaCarta" class="card anim-entrada">
+        <h1>¿Porque? ✍️</h1>
+        <p>Sé que fui yo el que dijo cosas malas y cometí muchos errores. Me duele haberte fallado y lo siento mucho por tantas cosas que pasaron.</p>
+        <p>He creado esto para decirte que eres lo más importante para mí...</p>
+        <div class="btn-group">
+            <button class="btn-info" onclick="navegar('pantallaInfo')">ℹ️ Saber más</button>
+            <button class="btn-principal" onclick="navegar('pantallaJuego')">Entrar ➔</button>
+        </div>
+    </div>
+
+    
+    <div id="pantallaInfo" class="card oculto anim-entrada">
+        <h1>El Perdón... 💡</h1>
+        <p>Te pido perdón porque reconozco que mis palabras y acciones no fueron las mejores. No quiero que el orgullo gane esta vez.</p>
+        <p>Mi único deseo es que podamos estar bien de nuevo. ¿Me darías la oportunidad de explicarte?</p>
+        <div class="btn-group">
+            <button class="btn-no" onclick="navegar('pantallaCarta')">⬅ Volver</button>
+            <button class="btn-principal" onclick="navegar('pantallaJuego')">Siguiente ➔</button>
+        </div>
+    </div>
+
+    <!-- 
+       
+    -->
+    <div id="pantallaJuego" class="card oculto anim-entrada">
+        <img id="imgGatito" src="https://i.redd.it/r79wos1scmod1.gif">
+        <h1 id="tituloJuego">¿Me perdonas Axtrid? 🥺</h1>
+        <div class="btn-group" id="contenedorBotones" style="height: 100px; align-items: center;">
+            <button id="btnSi" class="btn-principal" onclick="aceptar()">¡Sí, claro!</button>
+            <button id="btnNo" class="btn-no" onmouseover="huir(this)" onclick="huir(this)">No</button>
+        </div>
+        <button class="btn-no" onclick="navegar('pantallaCarta')" style="margin-top: 30px; font-size: 0.8rem; padding: 10px 20px;">⬅ Volver al inicio</button>
+    </div>
+
+    <script>
+       
+
+       
+        function navegar(idDestino) {
+            const pantallas = ['pantallaCarta', 'pantallaInfo', 'pantallaJuego'];
+            pantallas.forEach(p => {
+                document.getElementById(p).classList.add('oculto');
+            });
+            const destino = document.getElementById(idDestino);
+            destino.classList.remove('oculto');
+        }
+
+        
+        function huir(boton) {
+            
+            const padding = 50;
+            const x = Math.random() * (window.innerWidth - boton.offsetWidth - padding);
+            const y = Math.random() * (window.innerHeight - boton.offsetHeight - padding);
+            
+            boton.style.position = 'fixed';
+            boton.style.left = x + 'px';
+            boton.style.top = y + 'px';
+            boton.style.zIndex = '1000';
+
+            
+            const btnSi = document.getElementById('btnSi');
+            const currentSize = parseFloat(window.getComputedStyle(btnSi).fontSize);
+            const currentPaddingH = parseFloat(window.getComputedStyle(btnSi).paddingLeft);
+            const currentPaddingV = parseFloat(window.getComputedStyle(btnSi).paddingTop);
+            
+            btnSi.style.fontSize = (currentSize + 5) + 'px';
+            btnSi.style.padding = (currentPaddingV + 5) + 'px ' + (currentPaddingH + 10) + 'px';
+            
+            
+            document.body.style.backgroundColor = '#ffd1dc';
+            setTimeout(() => { document.body.style.backgroundColor = '#ffeef2'; }, 200);
+        }
+
+        
+        function aceptar() {
+            const img = document.getElementById('imgGatito');
+            const titulo = document.getElementById('tituloJuego');
+            const botones = document.getElementById('contenedorBotones');
+            
+         
+            img.src = "https://media1.tenor.com/m/xrZJO5R_ArUAAAAd/shigu-otter.gif";
+            titulo.innerHTML = "¡SABÍA QUE ME PERDONARÍAS! ❤️✨";
+            botones.classList.add('oculto');
+
+           
+            for(let i=0; i<30; i++) {
+                setTimeout(crearCorazon, i * 50);
+            }
+        }
+
+       
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.className = 'corazon-lluvia';
+            corazon.innerHTML = ['❤️','💖','💗','💓'][Math.floor(Math.random()*4)];
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            corazon.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            corazon.style.opacity = Math.random();
+            
+            document.body.appendChild(corazon);
+            
+            
+            setTimeout(() => { corazon.remove(); }, 5000);
+        }
+
+        
+        setInterval(crearCorazon, 250);
+    </script>
+</body>
+</html>
